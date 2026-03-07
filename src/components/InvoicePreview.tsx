@@ -28,7 +28,13 @@ export const InvoicePreview: React.FC<Props> = ({ invoice, invoiceRef }) => {
                     <div>
                         <h1 className="text-4xl font-black text-primary-900 mb-2">فاتورة عرض سعر</h1>
                         <p className="text-lg text-slate-500 font-medium">الرقم المرجعي: {invoice.referenceNumber}</p>
-                        <p className="text-slate-500">التاريخ: {date}</p>
+                        <p className="text-slate-500 mb-2">التاريخ: {date}</p>
+                        {invoice.customerName && (
+                            <div className="mt-4 p-3 bg-slate-50 rounded-xl border border-slate-100 inline-block min-w-[250px]">
+                                <p className="text-sm font-bold text-slate-500 mb-1">السيد / الجهة المستفيدة:</p>
+                                <p className="text-xl font-black text-primary-700">{invoice.customerName}</p>
+                            </div>
+                        )}
                     </div>
                     <div className="text-left bg-primary-50 p-4 rounded-xl border border-primary-100">
                         <h2 className="text-2xl tracking-tighter font-bold text-primary-700 font-mono mb-2 flex items-center justify-end gap-2">
@@ -58,6 +64,8 @@ export const InvoicePreview: React.FC<Props> = ({ invoice, invoiceRef }) => {
                     </div>
                 </div>
 
+
+
                 {/* Table */}
                 <div className="mb-8">
                     <div className="overflow-x-auto">
@@ -73,7 +81,14 @@ export const InvoicePreview: React.FC<Props> = ({ invoice, invoiceRef }) => {
                             <tbody>
                                 {invoice.items.map((item, index) => (
                                     <tr key={index} className="border-b border-slate-50 hover:bg-slate-50/50 transition-colors">
-                                        <td className="p-4 text-slate-700 font-medium">{item.serviceName}</td>
+                                        <td className="p-4 text-slate-700 font-medium">
+                                            {item.serviceName}
+                                            {index === 0 && (
+                                                <div className="text-xs text-slate-400 mt-1 font-mono">
+                                                    [قيمة المعيار: {item.technicalWeight} × تقنية: {invoice.tierInfo.split('(')[1]?.replace(')', '') || '1x'} × مساحة: {invoice.repoComplexityMetric}x]
+                                                </div>
+                                            )}
+                                        </td>
                                         <td className="p-4 text-slate-500 text-sm">{item.technicalWeight}</td>
                                         <td className="p-4 text-slate-800 font-bold">{item.priceIQD.toLocaleString()} د.ع</td>
                                         <td className="p-4 text-slate-800 font-bold">${item.priceUSD.toLocaleString()}</td>

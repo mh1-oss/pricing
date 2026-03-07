@@ -6,6 +6,7 @@ export interface RepoDetails {
     description: string;
     language: string;
     stargazers_count: number;
+    size: number; // Size in KB
 }
 
 export interface Dependencies {
@@ -42,9 +43,27 @@ export async function getRepoInfo(owner: string, repo: string): Promise<RepoDeta
             description: response.data.description,
             language: response.data.language,
             stargazers_count: response.data.stargazers_count,
+            size: response.data.size,
         };
     } catch {
         console.error("Error fetching repo info");
+        return null;
+    }
+}
+
+// Fetch general repository tree info to estimate number of files
+export async function getRepoTree(owner: string, repo: string, defaultBranch: string = 'main'): Promise<{ tree: any[] } | null> {
+    try {
+        // fetching recursive tree might be large, but it gives accurate file count.
+        const response = await axios.get(`https://api.github.com/repos/${owner}/${repo}/git/trees/${defaultBranch}?recursive=1`);
+        return {
+            tree: response.data.tree
+        };
+    } catch {
+        // Fallback to master if main fails
+        if (defaultBranch === 'main') {
+            return getRepoTree(owner, repo, 'master');
+        }
         return null;
     }
 }

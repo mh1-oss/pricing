@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/components/invoicepreview.tsx","./src/lib/github.ts","./src/lib/pricingengine.ts"],"version":"5.9.3"}
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/dashboard.tsx","./src/components/invoicepreview.tsx","./src/components/manualestimator.tsx","./src/lib/github.ts","./src/lib/pricingengine.ts","./src/lib/storage.ts"],"version":"5.9.3"}
